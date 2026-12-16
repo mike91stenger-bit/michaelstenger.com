@@ -99,6 +99,6 @@ $('cf').addEventListener('focusin',()=>getFile().catch(()=>{}),{once:true});
 $('cf').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
 fetch('https://formsubmit.co/ajax/hello@michaelstenger.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Portfolio request: '+[d.name||d.email,d.company].filter(Boolean).join(', '),_template:'table',_captcha:'false'})}).catch(()=>{});
 tryCode(atob('OTQyNGYxZGVhZGNiYWY1NjlkMTFmNjU1'))});
-const CODES=["c1c82fa87440d56729c00525b3784e317bb2bde582fd072422d5d0f049ffbe8b"],hash=async v=>{let c=v;try{c=decodeURIComponent(v)}catch{}const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c.toLowerCase().replace(/[^a-z0-9]/g,'')));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const CODES=[],hash=async v=>{let c=v;try{c=decodeURIComponent(v)}catch{}const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c.toLowerCase().replace(/[^a-z0-9]/g,'')));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 {const h=location.hash.match(/^#code=(.+)/);let s;try{s=localStorage.code}catch{}if(h){history.replaceState(null,'','#inside');hash(h[1]).then(x=>tryCode(CODES.includes(x)?atob('OTQyNGYxZGVhZGNiYWY1NjlkMTFmNjU1'):'no'))}else if(s)opener(s).then(()=>open(location.hash.slice(1)),()=>{})}
 open(location.hash.slice(1));addEventListener('hashchange',()=>open(location.hash.slice(1)));}</script></body></html>
